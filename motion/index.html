@@ -32,9 +32,10 @@
 .deck-photo{max-width:1190px;width:102%;height:auto;aspect-ratio:6.25/1;margin-top:-3px}
 @media(max-width:680px){.deck-photo{width:100%}}
 
-/* Both parts share a single lateral silhouette at every viewport. */
+/* Match the key field at its middle row, not the wider front lip. */
 .desktop.stage{--laptop-width:min(100%,1170px);grid-template-columns:minmax(0,1fr)}
-.desktop .device,.desktop .deck-photo{width:var(--laptop-width);max-width:var(--laptop-width);min-width:0}
+.desktop .deck-photo{width:var(--laptop-width);max-width:var(--laptop-width);min-width:0}
+.desktop .device{width:min(87%,1017.9px);max-width:none;min-width:0}
 .desktop .device{padding-inline:clamp(3px,.49vw,7px)}
 </style></head>
 <body><main>
