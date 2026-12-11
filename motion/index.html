@@ -13,11 +13,21 @@
 @media(max-width:690px){.intro{grid-template-columns:1fr;gap:14px}.intro h1{font-size:clamp(3.15rem,12.4vw,4.9rem)}.gallery{grid-template-columns:1fr;gap:25px;padding-top:16px}.featured .card{display:block}.featured .cap{padding-bottom:0}.featured .hint{display:none}.cap strong{font-size:1.65rem}.featured .cap strong{font-size:1.65rem}.cap{gap:4px 12px}.stage{max-height:58dvh}.stage img,.stage video{max-height:57dvh}.stage.zoom img{min-width:620px}.keyhelp{display:none}}
 @media(prefers-reduced-motion:no-preference){.thumb img{transition:transform .28s ease}.card:hover .thumb img{transform:scale(1.02)}}
 </style>
+<style>
+.reels{margin:0 0 42px}.reels h2{margin:0 0 13px;font:500 clamp(1.75rem,4vw,2.7rem)/1.1 Georgia,serif}.reel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.reel-card{background:#fffcf6;border:1px solid #d5cdbf;border-radius:12px;overflow:hidden;min-width:0}.reel-video{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#090d15}.reel-label{padding:12px 16px 15px}.reel-label h3{margin:0;font:500 1.4rem Georgia,serif}.reel-label p{margin:4px 0 0;color:#50473d;font-size:.88rem}.gallery-title{margin:8px 0 13px;font:500 clamp(1.65rem,3vw,2.3rem)/1.1 Georgia,serif}@media(max-width:690px){.reel-grid{grid-template-columns:1fr;gap:14px}.reel-video.is-mobile{aspect-ratio:3/4;max-height:70svh}.reels{margin-bottom:30px}}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap"><span class="brand">Александр Савин · UX/UI</span><a class="back" href="../">Основное портфолио →</a></div></header>
 <main class="wrap">
-<section class="intro" aria-labelledby="headline"><div><div class="eyebrow">Портфолио · 7 проектов</div><h1 id="headline">Работы<br>в движении</h1></div><p>Интерфейсы на ноутбуке и телефоне. Откройте любую работу, чтобы рассмотреть экран крупнее и включить прокрутку.</p></section>
+<section class="intro" aria-labelledby="headline"><div><div class="eyebrow">Портфолио · 7 проектов</div><h1 id="headline">Работы<br>в движении</h1></div><p>Два коротких ролика: мобильные интерфейсы и сайты. Ниже можно открыть каждый проект крупным планом.</p></section>
+<section class="reels" id="showreels" aria-labelledby="reels-title">
+<h2 id="reels-title">Два ролика по 20 секунд</h2>
+<div class="reel-grid">
+<article class="reel-card"><video class="reel-video is-mobile" width="900" height="1200" aria-label="Мобильные интерфейсы на iPhone" controls playsinline preload="none" poster="mobile-showreel.webp"><source src="mobile-showreel.mp4" type="video/mp4"><a href="mobile-showreel.mp4">Открыть ролик</a></video><div class="reel-label"><h3>Мобильные интерфейсы</h3><p>Client Search · LAZY · Лист</p></div></article>
+<article class="reel-card"><video class="reel-video" width="1440" height="900" aria-label="Десктопные сайты на ноутбуке" controls playsinline preload="none" poster="web-showreel.webp"><source src="web-showreel.mp4" type="video/mp4"><a href="web-showreel.mp4">Открыть ролик</a></video><div class="reel-label"><h3>Десктопные сайты</h3><p>Магазин дверей · Купидом · Руф Профи · Атлантгаз</p></div></article>
+</div></section>
+<h2 class="gallery-title">Проекты крупным планом</h2>
 <div class="gallery" id="gallery"></div>
 <noscript><p>Для интерактивного просмотра включите JavaScript. <a href="doors.mp4">Открыть видео «Магазин дверей»</a>.</p></noscript>
 <footer class="foot">Александр Савин · Учебные проекты и дизайн-концепты</footer>
