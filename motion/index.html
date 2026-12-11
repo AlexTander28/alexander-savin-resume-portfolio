@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Работы в движении · Александр Савин</title>
-<meta name="description" content="Семь UX/UI-кейсов Александра Савина. Десктопные и мобильные экраны, прокрутка и ссылки на макеты Figma.">
+<meta name="description" content="Семь UX/UI-кейсов Александра Савина. Переключайте мобильные и десктопные версии, прокручивайте макеты сами или включайте автопрокрутку.">
 <meta name="theme-color" content="#f5f2ea">
 <meta property="og:title" content="Работы в движении · Александр Савин">
 <meta property="og:description" content="Семь UX/UI-кейсов. Откройте любой проект, чтобы посмотреть экран крупнее и включить прокрутку.">
@@ -13,20 +13,48 @@
 @media(max-width:690px){.intro{grid-template-columns:1fr;gap:14px}.intro h1{font-size:clamp(3.15rem,12.4vw,4.9rem)}.gallery{grid-template-columns:1fr;gap:25px;padding-top:16px}.featured .card{display:block}.featured .cap{padding-bottom:0}.featured .hint{display:none}.cap strong{font-size:1.65rem}.featured .cap strong{font-size:1.65rem}.cap{gap:4px 12px}.stage{max-height:58dvh}.stage img,.stage video{max-height:57dvh}.stage.zoom img{min-width:620px}.keyhelp{display:none}}
 @media(prefers-reduced-motion:no-preference){.thumb img{transition:transform .28s ease}.card:hover .thumb img{transform:scale(1.02)}}
 </style>
+
 <style>
-.reels{margin:0 0 42px}.reels h2{margin:0 0 13px;font:500 clamp(1.75rem,4vw,2.7rem)/1.1 Georgia,serif}.reel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.reel-card{background:#fffcf6;border:1px solid #d5cdbf;border-radius:12px;overflow:hidden;min-width:0}.reel-video{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#090d15}.reel-label{padding:12px 16px 15px}.reel-label h3{margin:0;font:500 1.4rem Georgia,serif}.reel-label p{margin:4px 0 0;color:#50473d;font-size:.88rem}.gallery-title{margin:8px 0 13px;font:500 clamp(1.65rem,3vw,2.3rem)/1.1 Georgia,serif}@media(max-width:690px){.reel-grid{grid-template-columns:1fr;gap:14px}.reel-video.is-mobile{aspect-ratio:3/4;max-height:70svh}.reels{margin-bottom:30px}}
+.ix{margin:0 0 clamp(39px,6vw,82px);padding-top:17px;border-top:1px solid #c9c0b1}.ix-top{display:flex;align-items:end;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;margin-bottom:16px}.ix h2{margin:5px 0 0;font:500 clamp(1.7rem,3.8vw,3rem)/1.07 Georgia,serif;letter-spacing:-.036em}.ix-switch{display:inline-flex;gap:4px;padding:4px;background:#ebe4d9;border:1px solid #d5c9b8;border-radius:10px}.ix-switch button,.ix-actions button,.ix-tools select{min-height:44px;border:1px solid transparent;border-radius:7px;padding:7px 12px;font:650 .9rem/1.2 system-ui,sans-serif;cursor:pointer}.ix-switch button,.ix-actions button{display:inline-flex;align-items:center;justify-content:center;gap:7px}.ix-switch button{background:transparent;color:#4e453b}.ix-switch [aria-selected=true]{background:#272722;border-color:#272722;color:#fff8ee}.ix-switch svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;flex:none}.ix-panel{border:1px solid #d5c9b8;border-radius:15px;background:#fffaf1;padding:clamp(10px,2vw,21px)}.ix-tools{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:10px 20px;margin-bottom:13px}.ix-label{font-size:.77rem;font-weight:650;color:#5a4d3e;display:grid;gap:4px;max-width:100%;min-width:min(100%,210px)}.ix-tools select{border:1px solid #d5c9b8;background:#fffcf6;color:#242017;max-width:100%;width:100%;padding-right:26px}.ix-actions{display:flex;gap:7px;flex-wrap:wrap}.ix-actions button{background:#fffcf6;border:1px solid #d5c9b8}.ix-actions .ix-pause[aria-pressed=true]{background:#f0e2d2;border-color:#cdbcaa;color:#6b3523}.ix-symbol{min-width:14px;font-weight:800;text-align:center}.ix-board{--metal:#6c7684;background:radial-gradient(ellipse at 50% 46%,#344458,#202a3a 59%,#121a27);border-radius:11px;padding:clamp(10px,2.25vw,25px);display:grid;justify-items:center}.ix-device{width:100%;min-width:0;max-width:1090px;border:1px solid var(--metal);border-radius:10px;overflow:hidden;background:#151b23;box-shadow:0 9px 22px #090e1970}.ix-devicebar{height:28px;display:flex;gap:4px;align-items:center;padding:0 10px;color:#dce1ea;font:600 .68rem system-ui;letter-spacing:.03em}.ix-devicebar i{display:block;width:5px;height:5px;border-radius:50%;background:#7d8798}.ix-devicebar span{margin-inline:auto}.ix-board[data-mode=mobile] .ix-device{width:min(100%,410px);border:4px solid #202936;border-radius:28px;outline:1px solid #8894a5}.ix-board[data-mode=mobile] .ix-devicebar{height:24px;justify-content:center}.ix-board[data-mode=mobile] .ix-devicebar i{display:none}.ix-viewport{width:100%;height:clamp(325px,56svh,655px);overflow-y:auto;overflow-x:hidden;scroll-behavior:auto;overflow-anchor:none;scrollbar-color:#8795a7 #1f2835;scrollbar-width:auto;background:#fff;isolation:isolate;touch-action:pan-y pinch-zoom}.ix-viewport:focus-visible{outline:2px solid #f5be66;outline-offset:-3px}.ix-board[data-mode=mobile] .ix-viewport{height:clamp(300px,62svh,660px)}.ix-viewport img{width:100%;height:auto;display:block;user-select:none;pointer-events:none}.ix-readout{display:flex;justify-content:space-between;align-items:start;gap:10px;margin-top:12px}.ix-readout p,.ix-note{font-size:.85rem;color:#554b40;margin:0}.ix-note{font-size:.78rem;color:#675747;margin-top:6px}.ix-readout span{font:650 .76rem ui-monospace,monospace;color:#53473a;white-space:nowrap;margin-top:2px}.gallery-title{margin:8px 0 13px;font:500 clamp(1.65rem,3vw,2.3rem)/1.1 Georgia,serif}
+@media(max-width:690px){.ix-top{align-items:flex-start}.ix-top h2{font-size:clamp(1.6rem,6.45vw,2.38rem)}.ix-viewport{height:clamp(240px,46svh,450px)}.ix-board[data-mode=mobile] .ix-viewport{height:clamp(300px,63svh,590px)}.ix-board{padding:10px}.ix-switch button,.ix-actions button,.ix-tools select{font-size:.86rem}}
+.ix-symbol{display:inline-block;width:12px;height:12px;font-size:0;position:relative;flex:none}.ix-symbol::before{content:"";position:absolute;inset:1px 3px 1px 2px;background:linear-gradient(to right,currentColor 0 2px,transparent 2px 5px,currentColor 5px 7px)}.ix-pause[aria-pressed=false] .ix-symbol::before{inset:1px auto auto 3px;width:0;height:0;border-left:7px solid currentColor;border-block:5px solid transparent;background:none}.ix-actions button{gap:5px;padding-inline:9px}
+@media(max-width:690px){.ix-board[data-mode=desktop] .ix-viewport{overflow-x:auto;touch-action:pan-x pan-y pinch-zoom}.ix-board[data-mode=desktop] img{min-width:620px}}
+
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap"><span class="brand">Александр Савин · UX/UI</span><a class="back" href="../">Основное портфолио →</a></div></header>
 <main class="wrap">
-<section class="intro" aria-labelledby="headline"><div><div class="eyebrow">Портфолио · 7 проектов</div><h1 id="headline">Работы<br>в движении</h1></div><p>Два коротких ролика: мобильные интерфейсы и сайты. Ниже можно открыть каждый проект крупным планом.</p></section>
-<section class="reels" id="showreels" aria-labelledby="reels-title">
-<h2 id="reels-title">Два ролика по 20 секунд</h2>
-<div class="reel-grid">
-<article class="reel-card"><video class="reel-video is-mobile" width="900" height="1200" aria-label="Мобильные интерфейсы на iPhone" controls playsinline preload="none" poster="mobile-showreel.webp"><source src="mobile-showreel.mp4" type="video/mp4"><a href="mobile-showreel.mp4">Открыть ролик</a></video><div class="reel-label"><h3>Мобильные интерфейсы</h3><p>Client Search · LAZY · Лист</p></div></article>
-<article class="reel-card"><video class="reel-video" width="1440" height="900" aria-label="Десктопные сайты на ноутбуке" controls playsinline preload="none" poster="web-showreel.webp"><source src="web-showreel.mp4" type="video/mp4"><a href="web-showreel.mp4">Открыть ролик</a></video><div class="reel-label"><h3>Десктопные сайты</h3><p>Магазин дверей · Купидом · Руф Профи · Атлантгаз</p></div></article>
-</div></section>
+<section class="intro" aria-labelledby="headline"><div><div class="eyebrow">Портфолио · 7 проектов</div><h1 id="headline">Работы<br>в движении</h1></div><p>Выберите проект и устройство. Макет прокручивается сам, а при наведении или свайпе управление переходит к вам.</p></section>
+<section class="ix" id="interactive" aria-labelledby="ix-title">
+ <div class="ix-top">
+  <div class="ix-intro"><span class="eyebrow">Интерактивный просмотр</span><h2 id="ix-title">Посмотрите макет в своём темпе</h2></div>
+  <div class="ix-switch" role="tablist" aria-label="Версия макета">
+   <button role="tab" id="ix-desktop" type="button" aria-controls="ix-panel" aria-selected="true"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>Десктоп</button>
+   <button role="tab" id="ix-mobile" type="button" aria-controls="ix-panel" aria-selected="false" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>Мобильная</button>
+  </div>
+ </div>
+ <div class="ix-panel" id="ix-panel" role="tabpanel" aria-labelledby="ix-desktop">
+  <div class="ix-tools">
+   <label class="ix-label">Проект<select id="ix-project"></select></label>
+   <div class="ix-actions">
+    <button class="ix-pause" id="ix-auto" type="button" aria-pressed="true"><span aria-hidden="true" class="ix-symbol">Ⅱ</span>Автопрокрутка</button>
+    <button id="ix-start" type="button"><span aria-hidden="true">↑</span> В начало</button>
+   </div>
+  </div>
+  <div class="ix-board" id="ix-board" data-mode="desktop">
+   <div class="ix-device">
+    <div class="ix-devicebar" aria-hidden="true"><i></i><i></i><i></i><span id="ix-name"></span></div>
+    <div class="ix-viewport" id="ix-viewport" role="region" aria-label="Прокручиваемый макет проекта" aria-describedby="ix-help" tabindex="0">
+     <img id="ix-art" alt="" draggable="false" decoding="async">
+    </div>
+   </div>
+  </div>
+  <div class="ix-readout"><p id="ix-help">Прокручивайте экран колёсиком, клавишами или свайпом. Это просмотр макета, не рабочий сайт.</p><span id="ix-meter" aria-hidden="true"></span></div>
+  <p class="ix-note" id="ix-note"></p>
+ </div>
+</section>
+
 <h2 class="gallery-title">Проекты крупным планом</h2>
 <div class="gallery" id="gallery"></div>
 <noscript><p>Для интерактивного просмотра включите JavaScript. <a href="doors.mp4">Открыть видео «Магазин дверей»</a>.</p></noscript>
@@ -91,4 +119,120 @@ view.addEventListener('close',()=>{clearMedia();document.body.style.overflow='';
 $('share').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);$('notice').textContent='Ссылка на этот проект скопирована.'}catch{$('notice').textContent='Ссылка на этот проект уже в адресной строке.'}});
 function checkHash(){const i=data.findIndex(x=>'#'+x[0]===location.hash);if(i>=0)open(i,false);else if(view.open)view.close()}
 window.addEventListener('hashchange',checkHash);checkHash();
-</script></body></html>
+</script><script>
+const ixSources={"doors":{"desktop":["view-doors-desktop.webp",1440,4250],"mobile":["view-doors-mobile.webp",320,2100]},"client-search":{"desktop":["view-client-search-desktop.webp",860,1592],"mobile":["view-client-search-mobile.webp",390,1561]},"lazy":{"desktop":["view-lazy-desktop.webp",860,1080],"mobile":["view-lazy-mobile.webp",390,1236]},"list":{"desktop":["view-list-desktop.webp",860,958],"mobile":["view-list-mobile.webp",390,1139]},"atlantgas":{"desktop":["view-atlantgas-desktop.webp",535,2047],"mobile":["view-atlantgas-mobile.webp",390,1036]},"roof-profi":{"desktop":["view-roof-profi-desktop.webp",678,2048],"mobile":["view-roof-profi-mobile.webp",390,1003]},"kupydom":{"desktop":["view-kupydom-desktop.webp",617,2048],"mobile":["view-kupydom-mobile.webp",390,1177]}};
+(() => {
+ 'use strict';
+ const ids=id=>document.getElementById('ix-'+id);
+ const el={}; for(const id of ['desktop','mobile','panel','project','board','viewport','art','name','auto','start','note','meter']) el[id]=ids(id);
+ if(!el.art)return;
+ const q=matchMedia('(prefers-reduced-motion: reduce)');
+ const notes={
+  'client-search':['Учебное веб-демо по макету Figma: поиск компаний и карточки результатов.'],
+  'lazy':['Учебная адаптация дизайн-примера: афиша и подбор событий.'],
+  'list':['Учебный концепт с ИИ: напоминания о проверке растений.'],
+  'doors':['Исходные макеты Figma: одна и та же карточка товара.'],
+  'atlantgas':['Исходный десктопный макет Figma.','Отдельная мобильная адаптация для демонстрации.'],
+  'roof-profi':['Исходный десктопный макет Figma.','Отдельная мобильная адаптация для демонстрации.'],
+  'kupydom':['Исходный десктопный макет Figma.','Отдельная мобильная адаптация для демонстрации.']
+ };
+ const projects = data.map(([id,name])=>[id,name]);
+ const defaultMobile=matchMedia('(max-width: 690px)').matches;
+ let mode=defaultMobile?'mobile':'desktop', id=defaultMobile?'client-search':'doors', auto=!q.matches, hover=false, present=false, ready=false;
+ let last=0, cursor=0, holdUntil=0, bottomSince=0, raf=0;
+ const memo = new Map(), key=()=>id+':'+mode;
+ for(const [p,n] of projects) el.project.add(new Option(n,p));
+ const max=()=>Math.max(0,el.viewport.scrollHeight-el.viewport.clientHeight);
+ const paint=()=>{el.auto.setAttribute('aria-pressed',String(auto));el.auto.firstElementChild.textContent=auto?'Ⅱ':'▶';el.meter.textContent=(max()?Math.round(el.viewport.scrollTop/max()*100):0)+'%';};
+ const stop=()=>{if(raf)cancelAnimationFrame(raf);raf=0;last=0;};
+ const refresh=()=>{
+   if(!auto||hover||!present||!ready||document.hidden||max()<=1){stop();return;}
+   if(!raf)raf=requestAnimationFrame(tick);
+ };
+ function tick(t){
+  raf=0;
+  if(!auto||hover||!present||!ready||document.hidden){last=0;return;}
+  const limit=max();
+  if(!limit)return;
+  if(!last){last=t;cursor=el.viewport.scrollTop;}
+  const dt=Math.min(.06,(t-last)/1000);last=t;
+  if(t>holdUntil){
+   if(cursor>=limit-.2){
+    if(!bottomSince)bottomSince=t;
+    if(t-bottomSince>1850){cursor=0;el.viewport.scrollTop=0;bottomSince=0;holdUntil=t+1100;}
+   } else {cursor=Math.min(limit,cursor+dt*(mode==='mobile'?36:44));el.viewport.scrollTop=cursor;}
+  }
+  refresh();
+ }
+ function render(){
+  stop();ready=false;
+  el.project.value=id;
+  el.board.dataset.mode=mode;
+  for(const k of ['desktop','mobile']){el[k].setAttribute('aria-selected',String(k===mode));el[k].tabIndex=k===mode?0:-1;}
+  el.panel.setAttribute('aria-labelledby','ix-'+mode);
+  const title=projects.find(([p])=>p===id)[1];
+  el.name.textContent=title;
+  el.note.textContent=notes[id][mode==='mobile'?1:0]||notes[id][0];
+  ids('help').textContent=mode==='desktop'&&matchMedia('(max-width: 690px)').matches?'Свайп вверх или вниз прокручивает макет. Свайп вбок показывает остальную ширину.':'Прокручивайте экран колёсиком, клавишами или свайпом. Это просмотр макета, не рабочий сайт.';
+  const [file,w,h]=ixSources[id][mode], target=key();
+  el.art.alt=title+': '+(mode==='mobile'?'мобильный макет':'десктопный макет');
+  el.art.width=w;el.art.height=h;
+  el.art.onload=()=>{
+   if(target!==key()||!el.art.naturalWidth)return;
+   el.viewport.scrollTop=memo.get(target)||0;
+   cursor=el.viewport.scrollTop;bottomSince=0;holdUntil=performance.now()+1050;ready=true;paint();refresh();
+  };
+  el.art.onerror=()=>{ready=false;stop();el.note.textContent='Не удалось загрузить макет. Выберите другую версию или обновите страницу.';};
+  el.art.src=file;
+  if(el.art.complete&&el.art.naturalWidth)el.art.onload();
+  paint();
+ }
+ function manual(){
+  if(!auto)return;
+  auto=false;stop();paint();
+ }
+ function setMode(k){
+  if(k===mode)return;
+  if(ready)memo.set(key(),el.viewport.scrollTop);
+  mode=k;render();
+ }
+ function setProject(k){
+  if(k===id||!ixSources[k])return;
+  if(ready)memo.set(key(),el.viewport.scrollTop);
+  id=k;render();
+ }
+ for(const k of ['desktop','mobile']){
+  el[k].addEventListener('click',()=>setMode(k));
+  el[k].addEventListener('keydown',e=>{
+   if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+   e.preventDefault();const want=e.key==='Home'?'desktop':e.key==='End'?'mobile':k==='desktop'?'mobile':'desktop';setMode(want);el[want].focus();
+  });
+ }
+ el.project.addEventListener('change',()=>setProject(el.project.value));
+ el.auto.addEventListener('click',()=>{auto=!auto;stop();cursor=el.viewport.scrollTop;bottomSince=0;holdUntil=performance.now()+220;paint();refresh();});
+ el.start.addEventListener('click',()=>{manual();const resetKey=key();const reset=()=>{el.viewport.scrollTo({top:0,left:0,behavior:'instant'});cursor=0;bottomSince=0;paint();};reset();requestAnimationFrame(()=>{if(!auto&&resetKey===key())reset();});});
+ el.viewport.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;stop();}});
+ el.viewport.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hover=false;refresh();}});
+ for(const name of ['wheel','touchstart','pointerdown'])el.viewport.addEventListener(name,manual,{passive:true});
+ el.viewport.addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key))manual();});
+ el.viewport.addEventListener('scroll',paint,{passive:true});
+ const stopOff=new IntersectionObserver(([entry])=>{present=entry.isIntersecting&&entry.intersectionRatio>.12;refresh();},{threshold:[0,.12,.25]});
+ stopOff.observe(el.viewport);
+ new ResizeObserver(()=>{paint();refresh();}).observe(el.viewport);
+ document.addEventListener('visibilitychange',refresh);
+ q.addEventListener('change',e=>{if(e.matches)manual();});
+ document.addEventListener('click',e=>{
+  const btn=e.target.closest('#ix-inspect');if(!btn)return;
+  const slug=location.hash.slice(1);
+  if(ixSources[slug])setProject(slug);
+  const dlg=document.getElementById('viewer');
+  if(dlg.open)dlg.close();
+  document.getElementById('interactive').scrollIntoView();
+  el.viewport.focus({preventScroll:true});
+ });
+ const row=document.querySelector('.theater-controls');
+ if(row){const btn=document.createElement('button');btn.id='ix-inspect';btn.type='button';btn.className='pill';btn.textContent='Прокрутить вручную';row.insertBefore(btn,row.firstChild);}
+ render();
+})();
+</script>
+</body></html>
