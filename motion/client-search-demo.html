@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Client Search — учебный прототип</title>
+<style>
+:root{color-scheme:light;--surface:#fff;--canvas:#f4f6fb;--bg:#edf1f8;--ink:#17243d;--muted:#51617b;--stroke:#dbe2ef;--blue:#2549ce;--light:#e9eeff;--green:#006449;--g-bg:#e1f4ec}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.48 system-ui,-apple-system,'Segoe UI',sans-serif}
+button,input,select{font:inherit}button{cursor:pointer} button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #6f86ef;outline-offset:3px}
+.app{width:min(100%,560px);margin:0 auto;background:var(--canvas);min-height:100vh;min-height:100dvh;border-inline:1px solid var(--stroke);display:grid;grid-template-rows:auto 1fr auto;height:100dvh;overflow:hidden}
+header,.nav{background:#fff;z-index:2}header{padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--stroke)}
+.brand{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:770;letter-spacing:-.045em}.mark{background:var(--blue);color:white;display:grid;place-items:center;width:34px;height:34px;border-radius:10px}.mark svg{width:18px;height:18px}.flag{font-size:11px;font-weight:730;letter-spacing:.1em;color:var(--muted);padding:4px 8px;border:1px solid var(--stroke);border-radius:8px}
+main{padding:20px;overflow:auto;scrollbar-width:thin}h1{font-size:clamp(25px,6.7vw,34px);line-height:1.04;letter-spacing:-.06em;margin:8px 0 9px}h2{font-size:21px;letter-spacing:-.035em;margin:0}h3{font-size:18px;line-height:1.25;letter-spacing:-.025em;margin:0}
+p{margin:0}.lede{color:var(--muted);font-size:14px;max-width:38ch}.eyebrow{font-size:10px;font-weight:770;letter-spacing:.15em;color:var(--blue)}
+.panel,.company,.blank{background:#fff;border:1px solid var(--stroke);border-radius:15px;padding:15px;margin-top:12px}.panel{margin-top:19px}.panel label{display:block;color:var(--ink);font-weight:680;font-size:13px;margin:0 0 10px}
+input[type=text],select{display:block;width:100%;margin-top:5px;border:1px solid #c5cfe0;border-radius:9px;padding:9px 10px;background:#fff;color:var(--ink);min-height:44px}
+input::placeholder{color:#697a96}.action,.plain,.quiet{border-radius:10px;font-weight:710;min-height:44px;padding:8px 13px}.action{color:#fff;background:var(--blue);border:1px solid var(--blue)}.action:hover{background:#1b37a9}.plain{color:var(--blue);background:#fff;border:1px solid #b7c5eb}.quiet{background:transparent;color:var(--blue);border:1px solid transparent;padding-inline:5px}.block{display:block;width:100%}.panel>.action{margin-top:4px}
+.results{margin-top:20px}.results-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.muted{color:var(--muted);font-size:13px}.filter{display:flex;align-items:center;gap:9px;min-height:44px;color:#243651;font-size:14px;font-weight:710;cursor:pointer}.filter input{accent-color:var(--blue);width:18px;height:18px;margin:0}
+.company{padding:14px;margin-top:9px}.company-line{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.tag,.state{font-size:11px;font-weight:700;line-height:1.25;border-radius:6px;padding:5px 8px;display:inline-block}.tag{background:var(--light);color:#244197;margin-top:7px}.state{background:var(--g-bg);color:var(--green);white-space:nowrap}.state.no{background:#f0f3f8;color:#435778}.facts{font-size:13px;display:grid;gap:3px;margin:11px 0 10px;color:#3e5069}.facts dt{font-weight:700}.facts dd{margin:0;overflow-wrap:anywhere}.meta{display:flex;flex-wrap:wrap;gap:8px}.detail-card{margin-top:15px}.detail-card h2{margin-bottom:5px}.detail-card .facts{gap:7px}.detail-card .facts dd{margin-bottom:7px}.summary{display:grid;gap:10px}
+.nav{padding:4px 7px max(5px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:6px;border-top:1px solid var(--stroke)}.nav button{padding:7px 4px;min-height:50px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-weight:710;font-size:12px;display:grid;place-items:center;gap:1px}.nav button[aria-current=page]{background:var(--light);color:var(--blue)}.nav svg{width:20px;height:20px}
+.message{padding:10px 12px;border:1px solid #b6dfcf;background:#e8f7f0;color:#074a36;border-radius:12px;margin:13px 0;font-size:13px;font-weight:690}.message .quiet{display:block;min-height:44px;padding:0 4px}.message .quiet:hover{text-decoration:underline}
+.blank{padding:18px;line-height:1.42}.blank h3{margin-bottom:7px}.blank p{color:var(--muted);margin-bottom:12px}.placeholder{border-radius:14px;border:1px dashed #c3ccde;padding:15px;color:var(--muted);font-size:13px;margin-top:15px}.back{margin-top:-6px}
+@media(min-width:650px){.app{height:min(880px,calc(100dvh - 40px));min-height:0;margin:20px auto;border:1px solid var(--stroke);border-radius:24px;box-shadow:0 20px 70px #223a6f18}}@media(max-width:350px){header,main{padding-inline:13px}.state{white-space:normal}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* No floating action buttons: header, content and navigation occupy separate rows. */
+.app{container-type:inline-size;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+#saved-short{display:none}@container (max-width:230px){#saved-short{display:inline}#saved-label{display:none}}
+header{gap:8px;flex-wrap:wrap;align-content:center}
+.brand{min-width:0;overflow-wrap:anywhere;letter-spacing:-.03em}.mark,.flag{flex:none}
+main{min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;scroll-padding-block:16px}
+h1,h2,h3,p,label,dd,.facts,.tag,.state,button,.brand{overflow-wrap:anywhere}
+.panel label{margin-bottom:13px}
+.action,.plain,.quiet{max-width:100%;height:auto;min-height:44px;white-space:normal;line-height:1.28;padding-block:11px}
+.block{min-width:0}
+.company-line{flex-wrap:wrap;align-items:flex-start;column-gap:8px;row-gap:7px}.company-line>div{flex:1 1 122px;min-width:0}.state{max-width:100%;white-space:normal}
+.company .facts{margin-bottom:14px}.detail-card .facts{margin-bottom:16px}.detail-card .action,.detail-card .plain{margin-top:4px}
+.blank h3{margin-bottom:10px}.blank p{margin-bottom:16px}
+.message{margin-top:16px;padding:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.message .quiet{display:block;width:100%;text-align:left;background:#fff;border:1px solid #a9daca;padding:10px 12px}
+.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.nav button{min-width:0;white-space:normal;line-height:1.27;padding:7px 3px}
+#show-saved{display:block;margin-top:8px}
+@media(max-width:350px){.detail-card,.company,.blank{padding:12px}.brand{font-size:17px}.nav button{font-size:11px}}
+
+</style></head>
+<body><div class="app"><header><div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="5.8"/><path d="m15 15 4.4 4.4"/></svg></span>Client Search</div><span class="flag">ДЕМО</span></header>
+<main id="main"></main>
+<nav class="nav" aria-label="Разделы"><button type="button" id="nav-search" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="5.8"/><path d="m15 15 4.4 4.4"/></svg>Поиск</button><button type="button" id="nav-saved"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span id="saved-label">Сохранённые</span><span id="saved-short" aria-hidden="true">Список</span></button></nav>
+</div>
+<script>
+'use strict';
+const data=[
+ {id:'kontur',name:'Контур Строй',cat:'Строительство',city:'Екатеринбург',email:'sales@kontur.example',about:'Генподряд и реконструкция объектов в Свердловской области.',profile:'Генподряд · коммерческие объекты'},
+ {id:'sfera',name:'Сфера Монтаж',cat:'Строительство',city:'Екатеринбург',email:'',about:'Монтаж инженерных систем и обслуживание зданий.',profile:'Инженерные системы'},
+ {id:'baza',name:'База Логистика',cat:'Логистика',city:'Екатеринбург',email:'hello@baza.example',about:'Складские услуги и грузоперевозки по Уралу.',profile:'Транспорт · склад'},
+ {id:'sever',name:'Север Комплект',cat:'Промышленность',city:'Екатеринбург',email:'',about:'Комплектующие для промышленных линий.',profile:'Снабжение производств'},
+ {id:'vektor',name:'Вектор Бетон',cat:'Строительство',city:'Екатеринбург',email:'office@vektor.example',about:'Поставки бетонных смесей и железобетонных изделий.',profile:'Стройматериалы'},
+ {id:'atlas',name:'Атлас Проект',cat:'Строительство',city:'Тюмень',email:'hello@atlas.example',about:'Проектирование гражданских объектов.',profile:'Проектирование'}
+];
+const $=s=>document.querySelector(s), main=$('#main');
+const lookup=id=>data.find(x=>x.id===id);
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
+const initial=()=>({q:'',city:'Екатеринбург',only:false,ran:false});
+let state={...initial(),page:'search',item:null,source:'search',saved:new Set(),msg:null,returnY:0};
+try {let prior=JSON.parse(localStorage.getItem('clientsearch-case-demo-v1')||'[]');if(Array.isArray(prior))state.saved=new Set(prior.filter(id=>lookup(id)));}catch {}
+function store(){try{localStorage.setItem('clientsearch-case-demo-v1',JSON.stringify([...state.saved]))}catch{}}
+function writeDraft(){if(!$('#q'))return;state.q=$('#q').value;state.city=$('#city').value;}
+function list(ignoreOnly=false){let q=state.q.trim().toLocaleLowerCase('ru');return data.filter(c=>(!state.city||c.city===state.city)&&(!q||[c.name,c.cat,c.profile].some(s=>s.toLocaleLowerCase('ru').includes(q)))&&(ignoreOnly||!state.only||c.email));}
+function status(c){return c.email?'<span class="state">Есть контакт</span>':'<span class="state no">Без контактов</span>'}
+function tile(c){return '<article class="company"><div class="company-line"><div><h3>'+esc(c.name)+'</h3><span class="tag">'+esc(c.cat)+'</span></div>'+status(c)+'</div><div class="facts"><div>'+esc(c.city)+' · '+esc(c.profile)+'</div></div><button class="plain block" data-detail="'+c.id+'" aria-label="Подробнее о компании '+esc(c.name)+'">Подробнее</button></article>'}
+function nav(){
+ for(let part of ['search','saved']) {const b=$('#nav-'+part);if((state.page==='detail'?state.source:state.page)===part)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
+ $('#nav-saved').setAttribute('aria-label','Сохранённые'+(state.saved.size?', компаний: '+state.saved.size:''));
+}
+function jump(target='#heading'){const node=$(target);if(node)node.focus({preventScroll:true});}
+function go(part){if(state.page==='search'&&!state.ran)writeDraft();state.page=part;state.item=null;state.msg=null;render();main.scrollTop=0;jump();}
+function msg(){if(!state.msg)return '';return '<div class="message"><p role="status">'+esc(state.msg.text)+'</p>'+(state.msg.undo?'<button class="quiet" id="undo">Отменить удаление</button>':'')+'</div>'}
+function resultMarkup(){
+ let xs=list(),empty=!xs.length;
+ const control='<label class="filter"><input type="checkbox" id="only" '+(state.only?'checked':'')+'>Только с контактами</label>';
+ const cause=state.only&&list(true).length>0;
+ return '<section class="results" aria-labelledby="results-heading"><div class="results-top"><h2 id="results-heading" tabindex="-1">Результаты поиска</h2><p class="muted" role="status">Найдено: '+xs.length+'</p></div>'+control+(empty?'<div class="blank"><h3>Ничего не найдено</h3><p>'+(cause?'По этим параметрам есть компании, но у них нет открытых контактов.':'Попробуйте изменить название, категорию или город.')+'</p>'+(cause?'<button id="reset-only" type="button" class="action block">Снять фильтр</button>':'<button id="reset-search" type="button" class="plain block">Изменить запрос</button>')+'</div>':xs.map(tile).join(''))+'</section>';
+}
+function render(){
+ nav();
+ if(state.page==='search'){
+ let opts=[['Екатеринбург','Екатеринбург'],['Тюмень','Тюмень'],['','Все города']].map(([value,label])=>'<option value="'+value+'" '+(value===state.city?'selected':'')+'>'+label+'</option>').join('');
+ main.innerHTML='<div class="eyebrow">01 / ПОИСК КОМПАНИЙ</div><h1 id="heading" tabindex="-1">Найти компанию</h1><p class="lede">Отберите компании для первого контакта и сохраните подходящие, чтобы вернуться к ним позже.</p><form class="panel" id="search"><label>Название или категория<input type="text" id="q" value="'+esc(state.q)+'" placeholder="Например, строительство"></label><label>Город<select id="city">'+opts+'</select></label><button class="action block" type="submit">Найти компании</button></form><div id="results">'+(state.ran?resultMarkup():'<div class="placeholder">Учебные данные. Поиск работает без регистрации и не обращается к внешним сервисам.</div>')+'</div>';
+ }else if(state.page==='saved'){
+ main.innerHTML='<div class="eyebrow">02 / ВАШ СПИСОК</div><h1 id="heading" tabindex="-1">Сохранённые</h1><p class="lede">Компании, к которым вы хотите вернуться.</p>'+msg()+([...state.saved].length?[...state.saved].map(id=>tile(lookup(id))).join(''):'<div class="blank"><h3>Список пока пуст</h3><p>Откройте карточку подходящей компании и сохраните её.</p><button class="action block" id="to-search">Вернуться к поиску</button></div>');
+ }else{
+ const c=lookup(state.item), yes=state.saved.has(c.id);
+ main.innerHTML='<button class="quiet back" id="back">'+(state.source==='saved'?'‹ К сохранённым':'‹ К результатам')+'</button><section class="summary"><div><div class="eyebrow">КАРТОЧКА КОМПАНИИ</div><h1 id="heading" tabindex="-1">'+esc(c.name)+'</h1><div class="meta"><span class="tag">'+esc(c.cat)+'</span>'+status(c)+'</div></div></section><div class="panel detail-card"><h2>О компании</h2><p class="lede">'+esc(c.about)+'</p><dl class="facts"><dt>Город</dt><dd>'+esc(c.city)+'</dd><dt>Профиль</dt><dd>'+esc(c.profile)+'</dd><dt>Контакт</dt><dd>'+(c.email?esc(c.email):'Открытых контактов нет')+'</dd></dl><button class="'+(yes?'plain':'action')+' block" id="save">'+(yes?'Убрать из сохранённых':'Сохранить компанию')+'</button></div>'+msg()+(yes?'<button class="quiet" id="show-saved">Открыть сохранённые</button>':'');
+ }
+}
+main.addEventListener('submit',ev=>{if(ev.target.id!=='search')return;ev.preventDefault();writeDraft();state.ran=true;$('#results').innerHTML=resultMarkup();jump('#results-heading');$('#results-heading').scrollIntoView({block:'nearest'});});
+main.addEventListener('change',ev=>{if(ev.target.id==='only'){state.only=ev.target.checked;$('#results').innerHTML=resultMarkup();jump('#only');}});
+main.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.detail){if(state.page==='search')state.returnY=main.scrollTop;state.source=state.page;state.item=b.dataset.detail;state.page='detail';state.msg=null;render();main.scrollTop=0;jump();}
+ else if(b.id==='reset-only'){state.only=false;$('#results').innerHTML=resultMarkup();jump('#results-heading');}
+ else if(b.id==='reset-search'){const q=$('#q');q.focus();q.select();}
+ else if(b.id==='to-search')go('search');
+ else if(b.id==='show-saved')go('saved');
+ else if(b.id==='back'){
+  state.page=state.source;const origin=state.item;
+  if(state.page!=='saved'||!state.msg?.undo)state.msg=null;
+  render();main.scrollTop=state.page==='search'?state.returnY:0;
+  if(state.page==='saved'&&state.msg?.undo)jump('#undo');else if($('[data-detail="'+origin+'"]'))jump('[data-detail="'+origin+'"]');else jump();
+ }
+ else if(b.id==='save'){
+  let id=state.item, removing=state.saved.has(id);
+  if(removing)state.saved.delete(id);else state.saved.add(id);
+  store();state.msg=removing?{text:'Компания удалена из сохранённых.',undo:id}:{text:'Компания добавлена в сохранённые.'};
+  render();jump(removing?'#undo':'#save');
+ }
+ else if(b.id==='undo'&&state.msg?.undo){
+  state.saved.add(state.msg.undo);store();state.msg={text:'Компания возвращена в сохранённые.'};render();jump(state.page==='detail'?'#save':'#heading');
+ }
+});
+$('#nav-search').onclick=()=>go('search');
+$('#nav-saved').onclick=()=>go('saved');
+render();
+</script></body></html>

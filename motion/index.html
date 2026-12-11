@@ -37,8 +37,44 @@
 .desktop .deck-photo{width:var(--laptop-width);max-width:var(--laptop-width);min-width:0}
 .desktop .device{width:min(87%,1017.9px);max-width:none;min-width:0}
 .desktop .device{padding-inline:clamp(3px,.49vw,7px)}
+
+.case-link{display:inline-flex;align-items:center;gap:8px;font-size:.84rem;font-weight:650;color:#234a9f;text-decoration:none;padding:6px 0;margin-top:3px}
+.case-link:hover{text-decoration:underline}
+.casebook{--ink:#172438;--muted:#4e5e70;--border:#dce4ee;--accent:#244d9e;--wash:#f3f6fa;color:var(--ink);max-width:1090px;margin:clamp(35px,6.6vw,78px) auto 0;padding-top:clamp(25px,4.7vw,56px);border-top:1px solid var(--border);scroll-margin-top:16px}
+.casebook[data-key="list"]{--accent:#285a46;--wash:#f2f7f2;--border:#dce8df}
+.casebook[data-key="lazy"]{--accent:#873d30;--wash:#faf5f2;--border:#ebe0da}
+.case-intro{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:end;gap:20px 46px;margin-bottom:clamp(20px,4.3vw,42px)}
+.case-kicker{display:flex;align-items:center;gap:10px;font-size:.77rem;line-height:1.35;font-weight:700;color:var(--accent);letter-spacing:.045em}
+.case-kicker::before{content:"";height:1px;width:25px;background:currentColor;flex:none}
+.casebook h2{font-size:clamp(1.7rem,4vw,3.35rem);line-height:1.06;font-weight:710;letter-spacing:-.043em;margin:10px 0 0;text-wrap:balance}
+.case-task{font-size:clamp(.97rem,1.6vw,1.16rem);line-height:1.5;color:var(--muted);max-width:43ch;margin:0}
+.case-flow{display:grid;grid-template-columns:minmax(14rem,1fr) minmax(0,2fr);border:1px solid var(--border);border-radius:18px;overflow:hidden;background:var(--wash)}
+.case-rail{padding:clamp(14px,2.4vw,27px);background:#fff;min-width:0}
+.case-rail h3,.casebook .small-title{font-size:.77rem;letter-spacing:.075em;font-weight:730;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+.case-rail ol{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.case-rail button{display:flex;align-items:center;gap:10px;min-height:44px;width:100%;text-align:left;background:#fff;color:var(--ink);border:1px solid transparent;border-radius:10px;padding:8px;font:650 .91rem/1.3 system-ui;cursor:pointer}
+.case-rail button:hover{border-color:var(--border)}
+.case-rail button[aria-pressed="true"]{background:var(--wash);border-color:var(--border);color:var(--accent)}
+.case-rail .num{display:grid;place-items:center;flex:none;width:29px;height:29px;border:1px solid var(--border);border-radius:50%;font-size:.72rem;font-variant-numeric:tabular-nums}
+.case-rail button[aria-pressed="true"] .num{color:#fff;background:var(--accent);border-color:var(--accent)}
+.case-figure{display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0;margin:0;border-left:1px solid var(--border)}
+.case-image{display:grid;place-items:center;min-width:0;aspect-ratio:1.78;text-decoration:none;padding:clamp(9px,2.2vw,24px)}
+.case-image img{display:block;width:100%;height:100%;min-height:0;max-height:100%;object-fit:contain;filter:drop-shadow(0 3px 4px #0f172a18)}
+.casebook[data-view="mobile"] .case-image{aspect-ratio:1.49}
+.case-figure figcaption{min-height:77px;padding:14px clamp(14px,2.5vw,25px);background:#fff;color:var(--muted);font-size:.9rem;line-height:1.5;border-top:1px solid var(--border)}
+.case-zoom{display:block;color:var(--accent);font-size:.77rem;margin-top:5px}.case-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(16px,3vw,42px);margin-top:clamp(20px,4vw,39px)}
+.case-cards section{border-top:1px solid var(--border);padding:16px 0 18px}
+.casebook .small-title{margin:0 0 8px}
+.case-cards p{margin:0;max-width:54ch;font-size:.94rem;line-height:1.55;color:var(--muted)}
+.case-foot{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:15px}
+.case-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:var(--accent);color:white;border-radius:9px;padding:8px 13px;font-size:.9rem;font-weight:640;text-decoration:none}
+.case-foot .case-link{margin:0}
+.case-image:focus-visible,.case-link:focus-visible,.case-action:focus-visible,.case-rail button:focus-visible{outline:2px solid var(--accent,#2855c1);outline-offset:-3px}
+.casebook [hidden]{display:none}
+@media(max-width:720px){.case-intro{grid-template-columns:1fr;gap:11px}.case-flow{grid-template-columns:1fr}.case-rail{padding-bottom:12px}.case-rail h3{margin-bottom:8px}.case-rail ol{grid-template-columns:repeat(3,minmax(0,1fr))}.case-rail button{align-items:flex-start;flex-direction:column;height:100%;font-size:.8rem}.case-rail .num{width:24px;height:24px}.case-figure{border-left:0;border-top:1px solid var(--border)}.casebook[data-view="mobile"] .case-image{aspect-ratio:.77}.case-cards{grid-template-columns:1fr}.case-cards section{padding-block:13px}}
+@media(max-width:355px){.case-rail ol{grid-template-columns:1fr}.case-rail button{flex-direction:row;align-items:center}.casebook h2{text-wrap:wrap}}
 </style></head>
-<body><main>
+<body><main id="portfolio">
 <header class="mast">
  <label class="picker"><span class="sr">Проект</span><select id="work-picker" aria-label="Выбрать проект"><option value="doors">Магазин дверей</option><option value="kupydom">Купидом</option><option value="roof-profi">Руф Профи</option><option value="atlantgas">Атлантгаз</option></select><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></label>
  <div class="tabs" role="tablist" aria-label="Подборка работ">
@@ -58,10 +94,30 @@
   </div>
 <img class="base deck-photo" src="keyboard-deck.webp" width="1600" height="224" alt="" aria-hidden="true" draggable="false">
  </div>
- <div class="caption"><div><h2 id="project">Магазин дверей</h2><p class="meta" id="meta">Макет сайта · Figma</p></div><span id="counter" aria-hidden="true">01 / 04</span></div>
+ <div class="caption"><div><h2 id="project">Магазин дверей</h2><p class="meta" id="meta">Макет сайта · Figma</p><a class="case-link" id="case-link" href="#case-doors">Разбор проекта <span aria-hidden="true">↓</span></a></div><span id="counter" aria-hidden="true">01 / 04</span></div>
  <p class="sr" id="help">При наведении или фокусе показ останавливается. Используйте колесо или свайп для прокрутки, стрелки влево и вправо для смены проекта.</p>
  <noscript><p>Для смены проектов нужно включить JavaScript.</p></noscript>
 </section>
+<article class="casebook" id="casebook" aria-labelledby="case-title" hidden>
+ <div class="case-intro">
+  <div><div class="case-kicker" id="case-type"></div><h2 id="case-title" tabindex="-1"></h2></div>
+  <p class="case-task" id="case-task"></p>
+ </div>
+ <div class="case-flow">
+  <div class="case-rail"><h3 id="flow-title">Сценарий в экранах</h3><ol id="case-steps" aria-labelledby="flow-title"></ol></div>
+  <figure class="case-figure">
+   <a class="case-image" id="case-image-link" target="_blank" rel="noopener" aria-label="Открыть экран в полном размере (новая вкладка)"><img id="case-image" loading="lazy" decoding="async" alt=""></a>
+   <figcaption><span id="case-detail" aria-live="polite"></span><span class="case-zoom" aria-hidden="true">Нажмите на экран, чтобы увеличить</span></figcaption>
+  </figure>
+ </div>
+ <div class="case-cards">
+  <section><h3 class="small-title">Почему так</h3><p id="case-why"></p></section>
+  <section><h3 class="small-title">Что готово</h3><p id="case-proof"></p></section>
+  <section><h3 class="small-title">Как проверить</h3><p id="case-test"></p></section>
+  <section><h3 class="small-title">Передача в разработку</h3><p id="case-handoff"></p></section>
+ </div>
+ <div class="case-foot"><a class="case-action" id="case-demo" target="_blank" rel="noopener" hidden>Открыть кликабельное демо</a><a class="case-link" id="case-back" href="#portfolio">К витрине ↑</a></div>
+</article>
 </main>
 <script>
 (() => {
@@ -82,6 +138,7 @@
  const assets={"client-search":{"main":["fit-client-search-main-mobile.webp","fit-client-search-main-nav.webp",0.15384615384615385],"saved":["fit-client-search-saved-mobile.webp","fit-client-search-saved-nav.webp",0.15384615384615385]},"lazy":{"main":["fit-lazy-main-mobile.webp","fit-lazy-main-nav.webp",0.18461538461538463],"saved":["fit-lazy-saved-mobile.webp","fit-lazy-saved-nav.webp",0.15128205128205127]},"list":{"main":["fit-list-main-mobile.webp","fit-list-main-nav.webp",0.18461538461538463],"plants":["fit-list-plants-mobile.webp","fit-list-plants-nav.webp",0.15128205128205127],"history":["fit-list-history-mobile.webp","fit-list-history-nav.webp",0.15128205128205127]}};
  const labels={"client-search":[["main","Поиск"],["saved","Сохранённые"]],"lazy":[["main","Афиша"],["saved","Сохранённые"]],"list":[["main","Сегодня"],["plants","Растения"],["history","История"]]};
  const get=x=>document.getElementById(x);
+ const cases={"doors":{"title":"От каталога до замера","type":"Интернет-магазин · макеты Figma","task":"Помочь покупателю отсеять неподходящие двери, представить выбранную модель дома и понять, что делать дальше.","screens":[["Найти модель","Каталог выносит фильтры из карточки товара. По списку можно сравнивать варианты отделки и цены, не открывая каждую дверь.","case-doors-1.webp",1440,970],["Оценить дверь","Карточка собирает фото, отделки, цену и комплектацию. Вид в интерьере дополняет технические характеристики, а не заменяет их.","case-doors-2.webp",1440,970],["Посмотреть в интерьере","Мобильный экран показывает дверь в обстановке. Следующий шаг сценария — заявка на замер, когда модель уже выбрана.","case-doors-3.webp",320,648]],"why":"Вместо заявки с первого экрана покупатель сначала проверяет, подходит ли конкретная модель. Это добавляет шаг, но делает обращение предметным.","proof":"В макете есть каталог, карточка, мобильный экран и UI-кит. Отправка заявки и влияние на конверсию не подтверждены.","test":"Попросить подобрать дверь под заданный проём, вернуться из карточки и оформить замер. Проверить, сохранились ли фильтры и позиция в списке.","handoff":"Для вёрстки: задать поведение сетки и фильтров на узком экране, описать состояния формы и возврат к той же позиции в каталоге."},"kupydom":{"title":"Поиск квартиры без длинной анкеты","type":"Недвижимость · макеты Figma","task":"Дать покупателю начать с понятных критериев и перейти к подборке, прежде чем разговаривать с консультантом.","screens":[["Задать критерии","Стартовая форма собрана на первом экране. Базовые параметры видны сразу.","case-kupydom-1.webp",617,328],["Сравнить варианты","Карточки расположены в одном ряду: удобно смотреть в едином формате. На этих экранах часть объектов повторяется: это данные макета.","case-kupydom-2.webp",617,259],["Запросить звонок","Форма обратного звонка остаётся отдельной от поиска, чтобы просмотр подборки не требовал номера телефона.","case-kupydom-3.webp",617,240]],"why":"Короткий вход проще длинного списка фильтров. Компромисс: редкие критерии, например этаж, могут оказаться менее заметными.","proof":"В макете показаны поиск, подборка и обратный звонок. Работа фильтров, отправка и результаты не подтверждены.","test":"Дать два задания: найти квартиру в рамках бюджета, затем уточнить этаж. Отметить, где ищут дополнительные параметры.","handoff":"Проверить плейсхолдеры, состояния пустой выдачи и форму с ошибками; определить, какие условия поиска сохраняются при возврате."},"roof-profi":{"title":"Как показать опыт подрядчика","type":"Корпоративный сайт · макеты Figma","task":"Помочь заказчику определить, работает ли компания в его отрасли, и найти подтверждение до первого звонка.","screens":[["Узнать направление","Помимо первого экрана с крупным фото есть отдельная сетка отраслей. Чтобы увидеть направления, не надо ждать смены слайда.","case-roof-profi-1.webp",678,343],["Сверить по объектам","Реализованные объекты вынесены в отдельный блок. Заказчик может сопоставить опыт с типом своей задачи.","case-roof-profi-2.webp",678,556],["Найти документы","Лицензии и сертификаты вынесены отдельно: это другой вид подтверждения, чем фотографии объектов.","case-roof-profi-3.webp",678,225]],"why":"Карусель передаёт масштаб через фото, но плохо подходит для поиска. Сетка и список объектов дают более прямой путь к нужной информации.","proof":"В макете видны отрасли, объекты и документы. Это структура сайта, не проверка лицензий или заявленных компанией показателей.","test":"Попросить найти объект в нужной отрасли и подходящий документ. Проверить, где ожидают увидеть оба пункта.","handoff":"Описать поведение сетки, длинные названия объектов, ссылки для документов и управление слайдером с клавиатуры."},"atlantgas":{"title":"Заявка на доставку вместо анкеты","type":"Лендинг · макеты Figma","task":"Дать человеку способ запросить условия доставки, даже если он пока не знает точный объём или цену.","screens":[["Понять предложение","На первом экране видны услуга и способ продолжить.","case-atlantgas-1.webp",535,246],["Уточнить условия","Информация об услуге и вопросы вынесены ниже первого экрана. Человек может сначала разобраться, а потом оставить контакты.","case-atlantgas-2.webp",535,232],["Оставить заявку","Контактный блок даёт возможность перейти от чтения условий к обращению. После отправки нужен понятный экран с дальнейшим шагом.","case-atlantgas-3.webp",535,296]],"why":"Калькулятор мог бы дать цену раньше, но без надёжных тарифов и параметров вводил бы в заблуждение. Контактная форма проще, зато детали придётся уточнить менеджеру.","proof":"Показан макет «Атлантгаз». Отдельный экран подтверждения в исходных материалах относится к Proxima и здесь не выдаётся за часть того же сайта. Доставка заявок не проверена.","test":"Проверить на телефоне ввод неверного номера, повторное нажатие и понимание, что произойдёт после отправки.","handoff":"Согласовать один бренд и порядок обработки заявок, отдельно описать валидацию и состояния «отправляется», «отправлено» и «ошибка»."},"client-search":{"title":"От поиска компании до повторного контакта","type":"B2B · учебный проект","task":"Найти подходящую компанию с контактами, сохранить её и позже вернуться без повторного поиска.","screens":[["Найти компанию","Пользователь задаёт город и категорию. Метка наличия контактов помогает решить, стоит ли открывать карточку.","case-client-search-1.webp",485,1050],["Выйти из пустой выдачи","Если ограничение убрало все совпадения, интерфейс показывает ноль и предлагает снять только это ограничение. Город и категория сохраняются.","case-client-search-2.webp",485,1050],["Вернуть сохранённое","Компания доступна в отдельной вкладке. Случайное удаление можно отменить без повторного поиска.","case-client-search-3.webp",485,1050]],"why":"Автоматически снять фильтр было бы быстрее на один клик, но результаты поменялись бы без объяснения. Явное действие сохраняет контроль.","proof":"Моя работа в Figma: адаптивные экраны поиска и карточки, компоненты и прототип. Отдельное веб-демо собрано с ИИ на вымышленных компаниях. Технически проверены поиск, сброс фильтра, сохранение и отмена.","test":"Попросить двух людей без подсказок найти компанию, сохранить и восстановить её. Зафиксировать, где они запнулись. Тестов с участниками пока не было.","handoff":"Передать состояния карточки, кнопки и пустой выдачи; отдельно описать, какие параметры и действия сохраняются.","demo":"client-search-demo.html"},"lazy":{"title":"Как выбрать событие, если нет готового плана","type":"Афиша · учебная мобильная адаптация","task":"Подобрать событие с учётом интересов, бюджета, расстояния и даты, не зная заранее, что именно искать.","screens":[["Задать интересы","Подбор начинается с тем, а бюджет, расстояние и дата уточняются отдельно. Не нужно сразу разбираться во всех фильтрах.","case-lazy-1.webp",485,1050],["Сравнить события","В выдаче видны цена, время и место. Это помогает отсеять неподходящее без открытия каждой карточки.","case-lazy-2.webp",485,1050],["Расширить поиск","«Все даты» помогает выйти из пустой выдачи, не сбрасывая тему, бюджет и расстояние.","case-lazy-3.webp",485,1050]],"why":"Альтернатива — сразу открывать всю афишу с фильтрами. Она быстрее для человека с конкретным запросом; короткий подбор полезнее, когда выбор ещё не сформирован.","proof":"Учебная мобильная адаптация; технически проверены переходы, расширение дат и сохранение события. Покупки билетов и результаты тестов с людьми не заявлены.","test":"Попросить найти бесплатное событие на выходные. Если ничего нет, посмотреть, найдёт ли человек способ расширить даты без подсказки.","handoff":"Описать состояния фильтров, отсутствие результатов и сохранение карточки с понятной отменой.","demo":"lazy-demo.html"},"list":{"title":"Напоминание о проверке, а не о поливе","type":"Уход за растениями · концепт","task":"Помочь человеку заметить, что пора проверить растение, не подталкивая к поливу только по расписанию.","screens":[["Увидеть, что проверить","Экран «Сегодня» показывает список растений, которым пора уделить внимание.","case-list-1.webp",485,1050],["Принять решение","Если грунт влажный, проверку можно отложить. Если сухой, можно отметить полив. Проверка сама по себе не считается поливом.","case-list-2.webp",485,1050],["Свериться с историей","История помогает увидеть прошлые действия. Ошибочную запись о поливе в демо можно отменить.","case-list-3.webp",485,1050]],"why":"Фиксированное расписание даёт меньше действий, но не учитывает состояние грунта. Отдельное решение немного удлиняет сценарий, зато не смешивает проверку с поливом.","proof":"Кликабельный концепт. Технически проверены перенос проверки, запись и отмена полива. Push-уведомлений и тестов с участниками нет.","test":"Дать сценарий: пора проверить растение, но грунт ещё влажный. Посмотреть, отложит ли человек проверку, не записав полив.","handoff":"Развести состояния «пора проверить», «отложено» и «полито», задать правила истории и отмены действия.","demo":"list-demo.html"}};
  const a={stage:get('stage'),device:get('device'),viewport:get('ix-viewport'),image:get('shot'),project:get('project'),counter:get('counter'),meta:get('meta'),panel:get('showcase'),dock:get('app-dock'),dockArt:get('dock-art'),dockButtons:get('dock-buttons'),picker:get('work-picker'),tabs:{[D]:get(D),[M]:get(M)}};
  const narrow=matchMedia('(max-width:650px)'), reduce=matchMedia('(prefers-reduced-motion:reduce)');
  const images=new Map();
@@ -89,6 +146,50 @@
  let loaded=false, visible=false, hover=false, picking=false, byKey=false, keyInput=false, failed=false;
  const file=([slug], view=mode, section='main')=>view===M?assets[slug][section][0]:`view-${slug}-${view}.webp`;
  let currentSection='main';
+ let caseReading=false,caseKey='',caseHold=false;
+ const book=get('casebook'),link=get('case-link'),steps=get('case-steps');
+ function renderCase(key,m){
+  if(caseKey===key)return;
+  const item=cases[key];if(!item)return;
+  caseKey=key;book.dataset.key=key;book.dataset.view=m;book.id='case-'+key;
+  link.href='#case-'+key;
+  for(const field of ['title','type','task','why','proof','test','handoff'])get('case-'+field).textContent=item[field];
+  get('case-type').textContent=a.project.textContent+' · '+item.type;
+  const demo=get('case-demo');demo.hidden=!item.demo;
+  if(item.demo)demo.href=item.demo;else demo.removeAttribute('href');
+  function choose(screenIndex){
+   const [label,detail,url,w,h]=item.screens[screenIndex],img=get('case-image');
+   get('case-detail').textContent=detail;
+   get('case-image-link').href=url;img.alt=label+' · '+a.project.textContent;
+   img.width=w;img.height=h;img.src=url;
+   for(const [index,li] of Array.from(steps.children).entries())li.firstChild.setAttribute('aria-pressed',String(index===screenIndex));
+  }
+  steps.replaceChildren(...item.screens.map(([label],i)=>{
+   const li=document.createElement('li'),button=document.createElement('button'),number=document.createElement('span');
+   button.type='button';number.className='num';number.setAttribute('aria-hidden','true');number.textContent='0'+(i+1);
+   button.append(number,document.createTextNode(label));button.addEventListener('click',()=>choose(i));li.append(button);return li;
+  }));
+  choose(0);book.hidden=false;
+ }
+ function focusCase(){
+  caseHold=true;stop();book.scrollIntoView({block:'start'});get('case-title').focus({preventScroll:true});
+ }
+ link.addEventListener('click',e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!caseKey)return;
+  e.preventDefault();history.pushState(null,'',link.getAttribute('href'));focusCase();
+ });
+ get('case-back').addEventListener('click',e=>{
+  e.preventDefault();history.replaceState(null,'',location.pathname+location.search+'#'+caseKey);
+  caseHold=false;get('portfolio').scrollIntoView();a.tabs[mode].focus({preventScroll:true});refresh();
+ });
+ new IntersectionObserver(([entry])=>{
+  caseReading=entry.isIntersecting;if(caseReading)caseHold=false;
+  endAt=0;refresh();
+ },{rootMargin:'0px 0px -24% 0px'}).observe(book);
+ book.addEventListener('focusin',()=>{stop();});
+ book.addEventListener('focusout',()=>requestAnimationFrame(refresh));
+ function casePaused(){return caseReading||caseHold||book.contains(document.activeElement);}
+
  function warm(f){
   if(images.has(f))return images.get(f);
   const img=new Image();
@@ -97,12 +198,12 @@
  }
  function stop(){if(raf)cancelAnimationFrame(raf);raf=0;prev=0;}
  function refresh(){
-  if(!loaded||currentSection!=='main'||!visible||document.hidden||hover||picking||touch||byKey||reduce.matches){stop();return;}
+  if(casePaused()||!loaded||currentSection!=='main'||!visible||document.hidden||hover||picking||touch||byKey||reduce.matches){stop();return;}
   if(!raf)raf=requestAnimationFrame(tick);
  }
  function tick(t){
   raf=0;
-  if(!loaded||hover||picking||touch||byKey||document.hidden||!visible||reduce.matches){prev=0;return;}
+  if(casePaused()||!loaded||hover||picking||touch||byKey||document.hidden||!visible||reduce.matches){prev=0;return;}
   const limit=Math.max(0,a.viewport.scrollHeight-a.viewport.clientHeight);
   if(!prev){prev=t;y=a.viewport.scrollTop;}
   const dt=Math.min(.06,(t-prev)/1000);prev=t;
@@ -154,6 +255,8 @@
    node.src=f;node.hidden=false;
    a.project.textContent=entry[1];a.meta.textContent=entry[2];
    if(m===M)dock(entry[0],section);else a.dock.hidden=true;
+   renderCase(entry[0],m);
+   if(caseHold&&location.hash==='#case-'+entry[0])requestAnimationFrame(()=>{if(token===stamp&&caseHold)focusCase();});
    a.counter.textContent=String(index+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');
    a.viewport.scrollTo({top:0,left:0,behavior:'instant'});y=0;
    failed=false;until=performance.now()+1200;quiet=0;
@@ -187,10 +290,11 @@
   show(idx??0);
  }
  function readHash(){
-  const hash=location.hash.slice(1);
+  const requested=location.hash.slice(1), deep=requested.startsWith('case-');
+  const hash=deep?requested.slice(5):requested;
   for(const [k,list] of Object.entries(sequence)){
    const i=list.findIndex(e=>e[0]===hash);
-   if(i>=0){select(k,i);return true;}
+   if(i>=0){caseHold=deep;select(k,i);return true;}
   }
   return false;
  }

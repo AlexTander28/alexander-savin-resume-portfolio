@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Лист — уход за растениями</title>
+<style>
+:root{color-scheme:light;--bg:#e6eadf;--cream:#f7f7ed;--white:#fffff9;--ink:#1f382c;--forest:#183e31;--green:#266348;--soft:#e6eee0;--accent:#dce990;--muted:#4b5e52;--line:#cbd6c7;--earth:#8e6345}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.49 system-ui,-apple-system,'Segoe UI',sans-serif}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #637f38;outline-offset:3px}
+.app{width:min(100%,555px);margin:0 auto;background:var(--cream);height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;border-inline:1px solid var(--line);container-type:inline-size}
+header,nav{background:var(--white)}header{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:11px 18px}.brand{display:flex;gap:8px;align-items:center;font-family:Georgia,serif;font-weight:700;font-size:26px;line-height:1}.brand svg{width:24px;height:24px;color:var(--green);flex:none}.badge{color:#425644;border:1px solid var(--line);font-size:10px;font-weight:800;letter-spacing:.11em;border-radius:20px;padding:4px 8px}
+main{min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;padding:18px;scroll-padding-block:15px;scrollbar-width:thin}
+h1,h2,h3,p,label,button,dd,span{overflow-wrap:anywhere}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:-.043em}h1{font-size:clamp(28px,7vw,39px);line-height:1.04;margin:7px 0 9px}h2{font-size:24px;line-height:1.16;margin:0}h3{font-size:17px;font-weight:800;line-height:1.25;margin:0}.hero h1{font-size:clamp(28px,7vw,39px)}p,dl,dd{margin:0}.kicker{color:#286044;font-size:10px;font-weight:800;letter-spacing:.14em}.sub{color:var(--muted);font-size:14px}.tiny{color:var(--muted);font-size:12px}.bold{font-weight:770}
+.hero{background:var(--forest);color:#fffdf0;border-radius:19px;padding:15px 15px 12px}.hero .kicker{color:#dce990}.hero .sub{color:#e1ebdd}.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(68px,33%);align-items:center;gap:7px}.hero-art{width:100%;height:auto;display:block}.hero h1{margin-top:7px}.hero p{max-width:22ch}
+.primary,.secondary,.quiet{min-height:44px;max-width:100%;border-radius:10px;font-weight:750;padding:9px 13px;white-space:normal;line-height:1.27}
+.primary{background:var(--green);border:1px solid var(--green);color:white}.primary:hover{background:#194f39}.secondary{background:var(--white);border:1px solid #aebfad}.secondary:hover{background:#edf1e8}.quiet{background:transparent;border:1px solid transparent;color:#205d42;text-align:left;padding-inline:4px}.quiet:hover{text-decoration:underline}.block{display:block;width:100%;min-width:0}.back{margin-top:-6px}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px 7px max(5px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+nav button{min-width:0;min-height:48px;border:0;border-radius:10px;background:transparent;color:var(--muted);display:grid;place-items:center;gap:1px;padding:6px 3px;font-size:12px;font-weight:760;line-height:1.2}
+nav button[aria-current=page]{background:#e5edd8;color:#255a3d}nav svg{width:19px;height:19px}.short{display:none}
+@container(max-width:230px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-art{display:none}.short{display:inline}.long{display:none}.nav-label{font-size:10px}}
+.section{margin-top:19px}.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card,.notice,.detail,.empty,.formbox{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:12px}.plant{display:grid;grid-template-columns:minmax(47px,24%) minmax(0,1fr);gap:10px;align-items:start}.plant .plant-art{width:100%;height:auto;aspect-ratio:1;border-radius:9px;display:block}.plant .minor{margin-top:6px;min-height:44px;text-align:left;color:var(--green);padding-inline:7px}.plant .plant-info{min-width:0}.plant-info .label{display:inline-block;margin-bottom:4px}
+.label{font-size:10px;font-weight:780;line-height:1.16;letter-spacing:.025em;background:#e6eedc;border-radius:5px;padding:4px 6px;color:#24513a;max-width:100%}.label.today{background:#f2eccb;color:#594813}.label.later{background:#edf0e7;color:#45584c}
+.detail-art{width:100%;height:auto;aspect-ratio:2.5;display:block;border-radius:12px;margin:12px 0}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:12px;margin:0}.facts dt{font-size:12px;color:var(--muted)}.facts dd{font-weight:750;font-size:14px}.detail .primary{margin-top:13px}
+.choices{display:grid;gap:9px;margin-top:15px}.choice{text-align:left}.choice strong{display:block;font-size:16px}.choice small{display:block;color:var(--muted);margin-top:4px;font-weight:500;line-height:1.4}.choicebox{display:grid;gap:10px}.choicebox p{margin-bottom:2px}
+.notice{background:#edf3de;display:grid;gap:8px}.notice p{margin:0}.empty p{margin:7px 0 13px}
+.history{list-style:none;padding:0;margin:13px 0 0}.history li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;padding:10px 0;border-bottom:1px solid #e3e7dd}.history li:last-child{border:0}.history b{font-size:14px}.history time{font-size:11px;color:var(--muted)}.history .tiny{display:block}
+.formbox label{font-size:13px;font-weight:700;display:block;margin-bottom:12px}input,select{width:100%;min-height:44px;margin-top:5px;border:1px solid #b5c5b6;background:#fffffa;padding:9px 10px;border-radius:8px}input::placeholder{color:#697a6d}
+@media(min-width:650px){.app{height:min(880px,calc(100dvh - 38px));margin:19px auto;border:1px solid var(--line);border-radius:23px;box-shadow:0 20px 70px #173a2119}}
+@media(max-width:350px){header,main{padding-inline:12px}.hero,.card,.notice,.detail{padding:10px}.plant{gap:7px}}
+h1[tabindex="-1"]:focus{outline:none}
+</style></head>
+<body><div class="app">
+<header><div class="brand"><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 22C7 8 15 5 24 4c0 11-4 18-14 17M4 24l14-13"/></svg>Лист</div><span class="badge">ПРОТОТИП</span></header>
+<main id="main"></main>
+<nav aria-label="Разделы">
+ <button id="nav-today" type="button" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="3"/><path d="M7 3v6m10-6v6M4 11h16m-12 5h4"/></svg><span class="nav-label">Сегодня</span></button>
+ <button id="nav-plants" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 18v-6m0 1C6 13 4 9 4 5c5 0 8 3 8 8Zm0 1c6 0 8-4 8-9-5 0-8 3-8 9ZM7 18h10l-2 4H9z"/></svg><span class="nav-label">Растения</span></button>
+ <button id="nav-history" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><span class="nav-label long">История</span><span class="nav-label short" aria-hidden="true">Лог</span></button>
+</nav>
+</div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), main=$('#main');
+const ESC=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
+const fmt=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long'}), dateFmt=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+function datePlus(n){const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+const parse=s=>new Date(s+'T12:00:00');
+function dueText(s){return s===datePlus(0)?'Сегодня':s===datePlus(1)?'Завтра':s<datePlus(0)?'Просрочено':fmt.format(parse(s));}
+function prototype(){return {plants:[
+ {id:'mon',name:'Монстера',room:'Гостиная',art:'mon',due:datePlus(0),interval:3,last:datePlus(-3)},
+ {id:'fic',name:'Фикус',room:'Спальня',art:'fic',due:datePlus(0),interval:4,last:datePlus(-4)},
+ {id:'suc',name:'Хавортия',room:'Кухня',art:'suc',due:datePlus(2),interval:5,last:datePlus(-3)}
+ ], log:[]};}
+const key='list-plant-care-demo-v1';
+let data=prototype();try{const p=JSON.parse(localStorage.getItem(key));if(p&&Array.isArray(p.plants)&&Array.isArray(p.log)&&p.plants.length)data=p;}catch{}
+const state={page:'today',previous:'today',id:null,soil:null,notice:null};
+const find=id=>data.plants.find(p=>p.id===id);
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(data))}catch{}};
+const button=(txt,id,cls='primary block')=>'<button type="button" class="'+cls+'" id="'+id+'">'+txt+'</button>';
+const safeArt=a=>['mon','fic','suc'].includes(a)?a:'mon';
+const niceDay=s=>s?fmt.format(parse(s)):'Нет записи';
+function plantArt(kind='mon',wide=false,hero=false){
+ const t=safeArt(kind), variant=t==='mon'?[
+  [73,56,-47,0.87],[124,32,12,.91],[125,92,42,.91],[64,109,-68,.65]
+ ]:t==='fic'?[[69,53,-50,.70],[99,37,4,.72],[126,52,47,.70],[65,90,-70,.65],[130,96,60,.58]]
+ :[[76,107,-51,.50],[116,102,45,.54],[96,88,-4,.71],[61,118,-66,.42],[133,116,66,.42]];
+ const pal=t==='mon'?['#518B5B','#70A971','#437D59','#7FA76F']:t==='fic'?['#617C85','#2F6559','#609181','#507870','#739E89']:['#7E9861','#A0AA61','#526F50','#A5B279','#668558'];
+ const leaf='M0 29C-13 22-23 13-25-3-26-18-15-29-2-30 11-32 24-21 25-8 27 9 16 22 0 29Z';
+ const b=wide?'0 0 280 118':'0 0 190 190', group=wide?'translate(92 -21) scale(.67)':'';
+ return '<svg class="'+(hero?'hero-art':wide?'detail-art':'plant-art')+'" viewBox="'+b+'" aria-hidden="true"><rect width="100%" height="100%" fill="'+(hero?'#183e31':t==='suc'?'#eee8c5':t==='fic'?'#e1eadf':'#e5eacb')+'"/>'+(wide?'<circle cx="219" cy="39" r="21" fill="#ffffec" opacity=".58"/><circle cx="55" cy="76" r="28" fill="#fcffea" opacity=".6"/>':'')+'<g transform="'+group+'"><circle cx="99" cy="83" r="66" fill="'+(hero?'#255441':'#f6f7df')+'" opacity=".65"/><ellipse cx="97" cy="168" rx="50" ry="7" fill="#1e3d30" opacity=".2"/>'+variant.map(([x,y,r,s],j)=>{
+ const fill=pal[j%pal.length];
+ return '<path d="M96 144Q100 124 '+x+' '+(y+10)+'" stroke="#719464" stroke-width="2.8" fill="none"/><g transform="translate('+x+' '+y+') rotate('+r+') scale('+s+')"><path d="'+leaf+'" fill="'+fill+'"/><path d="M0 27V-25M0 16l-14-12M0 12l14-12M0 2l-15-13M0-3l11-12M0-11l-9-10" fill="none" stroke="#ebedb3" stroke-opacity=".62" stroke-width="1.15"/></g>'}).join('')+'<path d="M69 132h57l-7 32q-23 8-43 0z" fill="'+(hero?'#bd8a61':'#a87554')+'"/><path d="M67 129h61v10H67z" fill="'+(hero?'#dca57d':'#c39272')+'"/><path d="M80 144l2 17m12-17v19m14-20-2 19" opacity=".26" stroke="#efd5a8" stroke-width="2" fill="none"/></g></svg>';
+}
+function nav(){let view=['today','plants','history'].includes(state.page)?state.page:state.previous;for(const k of ['today','plants','history']){const el=$('#nav-'+k);if(k===view)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')}}
+function renderFocus(sel='#heading'){const node=$(sel);if(node)node.focus({preventScroll:true})}
+function go(part,{keep=false}={}){state.page=part;if(!keep)state.notice=null;render();main.scrollTop=0;renderFocus()}
+function title(k,t,p){return '<div class="kicker">'+ESC(k)+'</div><h1 id="heading" tabindex="-1">'+ESC(t)+'</h1><p class="sub">'+ESC(p)+'</p>'}
+function tile(p,next=false){return '<article class="card plant">'+plantArt(p.art)+'<div class="plant-info"><span class="label '+(next?'later':'today')+'">'+ESC(dueText(p.due))+'</span><h3>'+ESC(p.name)+'</h3><div class="sub">'+ESC(p.room)+'</div><button type="button" class="quiet minor" data-plant="'+ESC(p.id)+'" aria-label="Открыть растение '+ESC(p.name)+'">Открыть карточку ›</button></div></article>'}
+function banner(){const n=state.notice;if(!n)return '';return '<div class="notice"><p role="status">'+ESC(n.text)+'</p>'+(n.before?button('Отменить запись','undo','secondary block'):'')+'</div>'}
+function loglist(xs){
+ if(!xs.length)return '<p class="sub">Действий пока нет.</p>';
+ return '<ul class="history">'+xs.map(e=>'<li><div><b>'+ESC(e.title)+'</b><span class="tiny">'+ESC(e.name)+' · '+ESC(e.detail)+'</span></div><time datetime="'+ESC(e.day)+'">'+ESC(niceDay(e.day))+'</time></li>').join('')+'</ul>'
+}
+function render(){
+ nav();const p=find(state.id);let html='';
+ if(state.page==='today'){
+  const ready=data.plants.filter(q=>q.due<=datePlus(0)), later=data.plants.filter(q=>q.due>datePlus(0)).sort((a,b)=>a.due.localeCompare(b.due));
+  html='<section class="hero"><div class="hero-grid"><div>'+title(dateFmt.format(new Date()).toUpperCase(),'Растения под присмотром','Сначала проверь грунт. Решение о поливе остаётся за тобой.')+'</div>'+plantArt('mon',false,true)+'</div></section>'+banner()+
+  '<section class="section"><div class="section-title"><h2>Проверить сегодня</h2><span class="tiny">'+ready.length+' в списке</span></div>'+(ready.length?ready.map(q=>tile(q)).join(''):'<div class="empty"><h3>На сегодня всё</h3><p>Ближайшие проверки ниже.</p></div>')+'</section>'+
+  '<section class="section"><h2>Ближайшие проверки</h2>'+(later.length?later.map(q=>tile(q,true)).join(''):'<div class="empty"><p>Перенесённые проверки появятся здесь.</p></div>')+'</section>';
+ }else if(state.page==='plants'){
+  html=title('КОЛЛЕКЦИЯ','Мои растения','Выбери растение, чтобы посмотреть план и последние записи.')+banner()+button('Добавить растение','add','secondary block')+data.plants.map(q=>tile(q,q.due>datePlus(0))).join('');
+ }else if(state.page==='history'){
+  html=title('ЖУРНАЛ','История ухода','Здесь и полив, и проверки без полива.')+banner()+'<section class="card">'+loglist(data.log)+'</section>';
+ }else if(state.page==='add'){
+  html=button('‹ К растениям','back','quiet back')+title('КОЛЛЕКЦИЯ','Новое растение','Интервал задаёт проверку, а не обязательный полив.')+
+   '<form class="formbox" id="new"><label>Название<input name="name" required maxlength="45" placeholder="Например, фиалка"></label><label>Где стоит<input name="room" required maxlength="35" placeholder="Например, кабинет"></label><label>Интервал проверки<select name="interval"><option value="1">Каждый день</option><option value="3" selected>Раз в 3 дня</option><option value="5">Раз в 5 дней</option><option value="7">Раз в неделю</option></select></label><p class="tiny" id="error" role="status"></p><button class="primary block" type="submit">Добавить в коллекцию</button></form>';
+ }else if(state.page==='plant'){
+  html=button(state.previous==='plants'?'‹ К растениям':'‹ На сегодня','back','quiet back')+title('КАРТОЧКА РАСТЕНИЯ',p.name,p.room)+plantArt(p.art,true)+
+   '<div class="detail"><dl class="facts"><div><dt>Проверка грунта</dt><dd>'+ESC(dueText(p.due))+'</dd></div><div><dt>Последний полив</dt><dd>'+ESC(niceDay(p.last))+'</dd></div></dl>'+button('Проверил грунт','check')+'</div>'+banner()+
+   '<section class="section"><h2>Последние записи</h2><div class="card">'+loglist(data.log.filter(e=>e.plant===p.id).slice(0,3))+'</div></section>';
+ }else if(state.page==='check'){
+  html=button('‹ К растению','back-plant','quiet back')+title(p.name.toUpperCase(),'Какой грунт?','Отметь то, что наблюдаешь. Приложение не оценивает влажность за тебя.')+
+   '<div class="choices"><button type="button" class="secondary block choice" id="wet"><strong>Влажный</strong><small>Записать проверку без полива</small></button><button type="button" class="secondary block choice" id="dry"><strong>Сухой</strong><small>Выбрать действие по своему плану ухода</small></button><button type="button" class="secondary block choice" id="unsure"><strong>Не уверен</strong><small>Вернуться к проверке позже</small></button></div>';
+ }else{
+  const c=state.soil;
+  html=button('‹ К проверке','back-check','quiet back')+
+   (c==='wet'?title(p.name.toUpperCase(),'Грунт влажный','Если ты не поливал, просто оставь запись о проверке.'):
+    c==='dry'?title(p.name.toUpperCase(),'Грунт сухой','Записывай полив, только если уже полил по своему плану ухода.'):
+    title(p.name.toUpperCase(),'Не уверен в грунте','Можно ничего не менять и проверить позже.'))+
+   '<div class="card choicebox"><h2>Следующая проверка</h2>'+(c==='dry'?button('Записать полив','water'):'')+
+   button('Проверить завтра','tomorrow',c==='dry'?'secondary block':'primary block')+
+   button('Через 2 дня','two','secondary block')+
+   '<p class="tiny">Это дата проверки в списке «Сегодня». Демо не отправляет уведомления.</p></div>';
+ }
+ main.innerHTML=html;
+}
+function record(action){
+ const p=find(state.id),kind=state.soil,old={due:p.due,last:p.last};
+ const wait=action==='water'?p.interval:action==='two'?2:1;
+ p.due=datePlus(wait);
+ if(action==='water')p.last=datePlus(0);
+ const e={id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),plant:p.id,name:p.name,day:datePlus(0),title:action==='water'?'Полив записан':'Проверка без полива',detail:kind==='wet'?'грунт влажный':kind==='dry'?'грунт сухой':'состояние не определено'};
+ data.log.unshift(e);save();
+ state.notice={text:action==='water'?'Полив записан. Следующая проверка: '+ESC(dueText(p.due)).toLowerCase()+'.':'Полив не записан. Следующая проверка: '+ESC(dueText(p.due)).toLowerCase()+'.',before:old,plant:p.id,logId:e.id};
+ go('today',{keep:true});
+}
+main.addEventListener('submit',ev=>{
+ if(ev.target.id!=='new')return;ev.preventDefault();
+ const f=new FormData(ev.target),name=f.get('name').trim(),room=f.get('room').trim();
+ if(!name||!room){$('#error').textContent='Укажи название и место.';return;}
+ const id='n-'+Date.now();data.plants.push({id,name,room,art:'fic',due:datePlus(0),interval:Number(f.get('interval')),last:null});
+ save();state.notice={text:'Растение добавлено. Первая проверка в списке «Сегодня».'};go('plants',{keep:true});
+});
+main.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.plant){state.previous=state.page;state.id=b.dataset.plant;go('plant');return;}
+ switch(b.id){
+ case 'add':state.previous='plants';go('add');break;
+ case 'back':go(state.previous);break;
+ case 'check':state.soil=null;go('check');break;
+ case 'back-plant':go('plant');break;
+ case 'back-check':go('check');break;
+ case 'wet':case 'dry':case 'unsure':state.soil=b.id;go('decision');break;
+ case 'water':case 'tomorrow':case 'two':record(b.id);break;
+ case 'undo':if(state.notice?.before){const n=state.notice,p=find(n.plant);Object.assign(p,n.before);data.log=data.log.filter(e=>e.id!==n.logId);save();state.notice={text:'Запись отменена. Дата проверки восстановлена.'};go('today',{keep:true});}break;
+ }
+});
+for(const k of ['today','plants','history'])$('#nav-'+k).onclick=()=>go(k);
+render();
+</script></body></html>
