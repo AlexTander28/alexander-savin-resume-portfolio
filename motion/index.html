@@ -182,13 +182,13 @@
   e.preventDefault();history.replaceState(null,'',location.pathname+location.search+'#'+caseKey);
   caseHold=false;get('portfolio').scrollIntoView();a.tabs[mode].focus({preventScroll:true});refresh();
  });
+ // Pause while the case enters the reading area, not while its heading keeps
+ // focus off-screen after the reader scrolls back to the device.
  new IntersectionObserver(([entry])=>{
   caseReading=entry.isIntersecting;if(caseReading)caseHold=false;
   endAt=0;refresh();
- },{rootMargin:'0px 0px -24% 0px'}).observe(book);
- book.addEventListener('focusin',()=>{stop();});
- book.addEventListener('focusout',()=>requestAnimationFrame(refresh));
- function casePaused(){return caseReading||caseHold||book.contains(document.activeElement);}
+ },{rootMargin:'0px 0px -60% 0px'}).observe(book);
+ function casePaused(){return caseReading||caseHold;}
 
  function warm(f){
   if(images.has(f))return images.get(f);
@@ -213,7 +213,7 @@
     if(t-endAt>1150){show((n+1)%sequence[mode].length);return;}
    } else {
     endAt=0;
-    const speed=Math.max(44,limit/8.5);
+    const speed=mode===D?Math.max(35,Math.min(150,limit/13)):Math.max(44,limit/8.5);
     y=Math.min(limit,y+dt*speed);a.viewport.scrollTop=y;
    }
   }
